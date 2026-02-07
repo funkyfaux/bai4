@@ -1,0 +1,62 @@
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{product/_layout}">
+<head>
+    <meta charset="UTF-8">
+    <title>Products</title>
+    <style>
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 8px 12px; border: 1px solid #ddd; }
+        th { background: #f4f4f4; }
+        .actions { white-space: nowrap; }
+    </style>
+</head>
+<body>
+<div layout:fragment="content" class="container body-content">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>Products</h2>
+        <a class="btn btn-primary" th:href="@{/products/create}">Create New</a>
+    </div>
+
+    <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+    <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+
+    <div th:if="${#lists.isEmpty(listproduct)}">
+        <p>No products found.</p>
+    </div>
+
+    <div th:unless="${#lists.isEmpty(listproduct)}">
+        <table>
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Price</th>
+                <th>Category</th>
+                <th>Image</th>
+                <th class="actions">Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="p : ${listproduct}">
+                <td th:text="${p.id}">1</td>
+                <td th:text="${p.name}">Sample</td>
+                <td th:text="${p.price}">0.0</td>
+                <td th:text="${p.category != null ? p.category.name : '—'}">Category</td>
+                <td>
+                    <img th:if="${p.image != null}" th:src="@{/images/{name}(name=${p.image})}" alt="img" style="max-height:40px;"/>
+                </td>
+                <td class="actions">
+                    <a th:href="@{/products/edit/{id}(id=${p.id})}" class="btn btn-sm btn-secondary">Edit</a>
+                    <form th:action="@{/products/delete/{id}(id=${p.id})}" method="post" style="display:inline" onsubmit="return confirm('Bạn có chắc muốn xóa sản phẩm này?');">
+                        <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>
